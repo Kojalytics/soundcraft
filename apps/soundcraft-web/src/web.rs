@@ -41,7 +41,21 @@ pub fn start() {
                     }
                     let engine = if query().contains("empty") { Engine::default() } else { soundcraft_engine::demo::demo_engine() };
                     let player = soundcraft_playback::Player::new(Arc::new(engine.session().clone()));
-                    let app = SoundApp::new(engine, Some(player), Services::default());
+                    let mut app = SoundApp::new(engine, Some(player), Services::default());
+                    // Phones (`phone.rs`): a slightly smaller interface, through the Interface
+                    // scale of Window ▸ UI Customization (the web keeps no preferences), and the
+                    // editor gets the width: the Tracks and Groups and Clips lists start closed.
+                    // View ▸ Other Displays ▸ Track List / Clip List open them again. The timeline
+                    // starts showing the whole session (Fill Window With Session; zooming leaves
+                    // the session unedited).
+                    if crate::phone::is_phone() {
+                        app.extra.ui_scale = crate::phone::zoom();
+                        app.ui.show_tracks_list = false;
+                        app.ui.show_clip_list = false;
+                        let width = web_sys::window().and_then(|w| w.inner_width().ok()?.as_f64()).unwrap_or(0.0) as f32 / crate::phone::zoom();
+                        let header = soundcraft_ui_egui::edit_window::header_width(&soundcraft_ui_egui::edit_window::edit_columns(app.engine.session()));
+                        let _ = app.run("view.zoom_fit", json!({"width_px": width - header - 24.0}));
+                    }
                     Ok(Box::new(WebShell { app, inbox: Rc::default(), samples: Rc::default() }))
                 }),
             )
@@ -49,7 +63,7 @@ pub fn start() {
         if let Some(el) = document.get_element_by_id(LOADING_ID) {
             match result {
                 Ok(()) => el.remove(),
-                Err(e) => el.set_inner_html(&format!("<p>SoundKoja failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
+                Err(e) => el.set_inner_html(&format!("<p>Koja Audio failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
             }
         }
     });
@@ -97,7 +111,7 @@ impl Purpose {
 
     fn filter(self) -> (&'static str, &'static [&'static str]) {
         match self {
-            Self::Session => ("SoundKoja Session", SESSION_EXTS),
+            Self::Session => ("Koja Audio Session", SESSION_EXTS),
             Self::Audio => ("Audio", AUDIO_EXTS),
             Self::Midi => ("MIDI", MIDI_EXTS),
         }

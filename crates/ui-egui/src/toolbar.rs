@@ -24,6 +24,8 @@ pub fn show(app: &mut SoundApp, ui: &mut Ui) {
     let full = ui.max_rect();
     ui.painter().rect_filled(full, 0.0, t.toolbar_bg);
     ui.add_space(4.0);
+    // Narrow windows (phones): the transport leads, so Play and Stop are in view without scrolling.
+    let narrow = full.width() < 700.0;
     egui::ScrollArea::horizontal()
         .id_salt("edit_toolbar_scroll")
         .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::VisibleWhenNeeded)
@@ -31,12 +33,17 @@ pub fn show(app: &mut SoundApp, ui: &mut Ui) {
             ui.horizontal(|ui| {
                 ui.add_space(8.0);
                 ui.spacing_mut().item_spacing.x = 8.0;
+                if narrow {
+                    transport(app, ui);
+                }
                 edit_modes(app, ui);
                 zoom_group(app, ui);
                 tools(app, ui);
                 counters(app, ui);
                 grid_nudge(app, ui);
-                transport(app, ui);
+                if !narrow {
+                    transport(app, ui);
+                }
                 tempo_meter(app, ui);
                 output_meter(app, ui);
             });
