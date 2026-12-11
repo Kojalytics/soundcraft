@@ -220,7 +220,7 @@ pub fn menu_bar(app: &mut SoundApp, ui: &mut egui::Ui) {
         ui,
         |ui| {
             // Narrow windows (phones) reach the menus past the right edge by scrolling the bar,
-            // with the session title after them.
+            // with the session title after them. No scroll bar: on a bar this low it covers the names.
             let narrow = ui.available_width() < 700.0;
             let mut bar = |ui: &mut egui::Ui| {
                 egui::MenuBar::new().ui(ui, |ui| {
@@ -282,7 +282,10 @@ pub fn menu_bar(app: &mut SoundApp, ui: &mut egui::Ui) {
                 });
             };
             if narrow {
-                egui::ScrollArea::horizontal().id_salt("menu_bar_small").show(ui, bar);
+                egui::ScrollArea::horizontal()
+                    .id_salt("menu_bar_small")
+                    .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
+                    .show(ui, bar);
             } else {
                 bar(ui);
             }
