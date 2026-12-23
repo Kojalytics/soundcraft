@@ -7,9 +7,9 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleDisplayName</key>
-  <string>SoundKoja</string>
+  <string>Koja Audio</string>
   <key>CFBundleName</key>
-  <string>SoundKoja</string>
+  <string>Koja Audio</string>
   <key>CFBundleExecutable</key>
   <string>SoundKoja</string>
   <key>CFBundleIdentifier</key>
@@ -42,27 +42,27 @@
   <true/>
   <key>NSRequiresAquaSystemAppearance</key>
   <false/>
-  <!-- Shown by macOS the first time SoundKoja opens an input device (recording). -->
+  <!-- Shown by macOS the first time Koja Audio opens an input device (recording). -->
   <key>NSMicrophoneUsageDescription</key>
-  <string>SoundKoja records audio from the input you choose.</string>
+  <string>Koja Audio records audio from the input you choose.</string>
   <key>NSHumanReadableCopyright</key>
-  <string>Copyright © the SoundKoja authors. MIT OR Apache-2.0.</string>
+  <string>Copyright © the Koja Audio authors. MIT OR Apache-2.0.</string>
 
-  <!-- SoundKoja's own format: a JSON session file next to an "Audio Files" folder. -->
+  <!-- Koja Audio's own format: a JSON session file next to an "Audio Files" folder. -->
   <key>UTExportedTypeDeclarations</key>
   <array>
     <dict>
       <key>UTTypeIdentifier</key>
       <string>com.kojalytics.soundcraft.session</string>
       <key>UTTypeDescription</key>
-      <string>SoundKoja Session</string>
+      <string>Koja Audio Session</string>
       <key>UTTypeConformsTo</key>
       <array>
         <string>public.data</string>
         <string>public.content</string>
       </array>
       <key>UTTypeIconFile</key>
-      <string>SoundKoja</string>
+      <string>Koja Audio</string>
       <key>UTTypeTagSpecification</key>
       <dict>
         <key>public.filename-extension</key>
@@ -77,13 +77,13 @@
   <array>
     <dict>
       <key>CFBundleTypeName</key>
-      <string>SoundKoja Session</string>
+      <string>Koja Audio Session</string>
       <key>CFBundleTypeRole</key>
       <string>Editor</string>
       <key>LSHandlerRank</key>
       <string>Owner</string>
       <key>CFBundleTypeIconFile</key>
-      <string>SoundKoja</string>
+      <string>Koja Audio</string>
       <key>LSItemContentTypes</key>
       <array><string>com.kojalytics.soundcraft.session</string></array>
     </dict>

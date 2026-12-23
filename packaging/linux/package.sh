@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and package SoundKoja for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
+# Build and package Koja Audio for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
 #
 #   $DIST/soundcraft-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
 #   $DIST/soundcraft-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
@@ -41,10 +41,10 @@ case "$ARCH" in
   riscv64) DEB_ARCH=riscv64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export SOUNDCRAFT_MAINTAINER="${SOUNDCRAFT_MAINTAINER:-SoundKoja maintainers <soundcraft@storyteller.ai>}"
+export SOUNDCRAFT_MAINTAINER="${SOUNDCRAFT_MAINTAINER:-Koja Audio maintainers <soundcraft@storyteller.ai>}"
 BASENAME="soundcraft-$VERSION-linux-$ARCH"
 
-echo "==> SoundKoja $VERSION for Linux $ARCH ($FORMATS)"
+echo "==> Koja Audio $VERSION for Linux $ARCH ($FORMATS)"
 
 if [ "$SKIP_BUILD" = 0 ]; then
   if [ -n "${CROSS_TARGET:-}" ]; then

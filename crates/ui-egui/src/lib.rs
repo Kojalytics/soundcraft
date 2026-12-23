@@ -717,9 +717,9 @@ impl SoundApp {
         self.panic_rev = self.engine.revision;
         let saved = self.engine.is_dirty() && self.write_autosave();
         self.ui.status = if saved {
-            "SoundKoja hit an internal error (see the log). Your changes were autosaved: save them, then restart SoundKoja.".into()
+            "Koja Audio hit an internal error (see the log). Your changes were autosaved: save them, then restart Koja Audio.".into()
         } else {
-            "SoundKoja hit an internal error (see the log). Restart SoundKoja to be safe.".into()
+            "Koja Audio hit an internal error (see the log). Restart Koja Audio to be safe.".into()
         };
     }
 
@@ -820,7 +820,7 @@ impl SoundApp {
         let (cause, then) = match trouble {
             OutputTrouble::Bug => (
                 "the audio engine hit an internal error (see the log)".to_string(),
-                "Use Reconnect audio device in Setup ▸ Playback Engine, or restart SoundKoja.",
+                "Use Reconnect audio device in Setup ▸ Playback Engine, or restart Koja Audio.",
             ),
             OutputTrouble::Gone => {
                 (format!("“{name}” was disconnected"), "Plug it back in, then use Reconnect audio device in Setup ▸ Playback Engine.")

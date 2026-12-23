@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and package SoundKoja for FreeBSD:
+# Build and package Koja Audio for FreeBSD:
 #
 #   $DIST/soundcraft-<version>-freebsd-x86_64.tar.gz   a /usr/local-style tree:
 #       soundcraft-<version>-freebsd-x86_64/{bin, share/applications, share/icons, share/mime,
@@ -36,7 +36,7 @@ case "$(uname -m)" in
 esac
 BASENAME="soundcraft-$VERSION-freebsd-$ARCH"
 
-echo "==> SoundKoja $VERSION for FreeBSD $ARCH"
+echo "==> Koja Audio $VERSION for FreeBSD $ARCH"
 
 if [ "$SKIP_BUILD" = 0 ]; then
   (cd "$ROOT" && cargo build --release --locked -p soundcraft -p soundcraft-cli)
