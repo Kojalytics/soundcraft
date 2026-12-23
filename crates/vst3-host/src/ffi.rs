@@ -2186,7 +2186,7 @@ mod tests {
     #[test]
     fn strings_are_bounded() {
         let mut b = [0u16; 4];
-        write_c16("Koja Audio", &mut b);
+        write_c16("SoundKoja", &mut b);
         assert_eq!(read_c16(&b), "Sou");
         let full: Vec<u16> = "abcd".encode_utf16().collect();
         assert_eq!(read_c16(&full), "abcd");
