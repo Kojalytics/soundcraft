@@ -5,14 +5,14 @@
   <id>com.kojalytics.soundcraft</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT OR Apache-2.0</project_license>
-  <name>SoundKoja</name>
+  <name>Koja Audio</name>
   <summary>Record, edit and mix audio and MIDI</summary>
   <developer id="com.kojalytics">
     <name>Learning Machines LLC</name>
   </developer>
   <description>
     <p>
-      SoundKoja is an open-source, native digital audio workstation. Record, edit and mix
+      Koja Audio is an open-source, native digital audio workstation. Record, edit and mix
       multitrack audio and MIDI in Edit and Mix windows that work the way studio engineers expect.
     </p>
     <ul>

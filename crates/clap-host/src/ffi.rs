@@ -228,8 +228,8 @@ impl Bundle {
         let host = Box::new(clap_host {
             clap_version: CLAP_VERSION,
             host_data: Arc::as_ptr(&state).cast_mut().cast::<c_void>(),
-            name: c"SoundKoja".as_ptr(),
-            vendor: c"SoundKoja contributors".as_ptr(),
+            name: c"Koja Audio".as_ptr(),
+            vendor: c"Koja Audio contributors".as_ptr(),
             url: c"https://www.kojalytics.com/koja-apps".as_ptr(),
             version: c"0.1.0".as_ptr(),
             get_extension: Some(host_get_extension),
@@ -831,7 +831,7 @@ impl GuiLink {
             if hostwin::SUPPORTED && unsafe { supported(g.plugin, api.as_ptr(), false) } {
                 return self.open_embedded(&mut g, vt, api, title);
             }
-            return Err("this plugin offers only an embedded editor, which SoundKoja hosts on Windows only".into());
+            return Err("this plugin offers only an embedded editor, which Koja Audio hosts on Windows only".into());
         }
         self.host.gui_closed.store(false, Ordering::Relaxed);
         self.host.gui_destroyed.store(false, Ordering::Relaxed);

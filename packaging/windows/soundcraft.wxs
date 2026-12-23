@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  SoundKoja MSI (WiX Toolset v5: `dotnet tool install -g wix`). Built by package.ps1:
+  Koja Audio MSI (WiX Toolset v5: `dotnet tool install -g wix`). Built by package.ps1:
 
     wix build soundcraft.wxs -arch x64 -d Version=1.2.3 -d BinDir=... -d IconPath=... -o out.msi
 
   Per-machine install into Program Files, a Start Menu shortcut, `.scraft` sessions owned by
-  SoundKoja, and SoundKoja offered under "Open with" for WAV/AIFF/FLAC/MP3 and MIDI files
+  Koja Audio, and Koja Audio offered under "Open with" for WAV/AIFF/FLAC/MP3 and MIDI files
   (without taking over the user's default player for them).
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package
-      Name="SoundKoja"
+      Name="Koja Audio"
       Manufacturer="Kojalytics"
       Version="$(var.Version)"
       UpgradeCode="3753DD48-6CF4-535C-8B3C-70783B63D5E3"
       Scope="perMachine"
       Compressed="yes"
       Language="1033">
-    <SummaryInformation Description="SoundKoja digital audio workstation" Manufacturer="Kojalytics" />
+    <SummaryInformation Description="Koja Audio digital audio workstation" Manufacturer="Kojalytics" />
     <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
          (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
     <MajorUpgrade AllowSameVersionUpgrades="yes"
-        DowngradeErrorMessage="A newer version of SoundKoja is already installed." />
+        DowngradeErrorMessage="A newer version of Koja Audio is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
     <Icon Id="SoundcraftIcon.ico" SourceFile="$(var.IconPath)" />
@@ -35,7 +35,7 @@
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
 
-    <Feature Id="Main" Title="SoundKoja" Level="1">
+    <Feature Id="Main" Title="Koja Audio" Level="1">
       <ComponentGroupRef Id="SoundcraftFiles" />
     </Feature>
   </Package>
@@ -44,13 +44,13 @@
     <ComponentGroup Id="SoundcraftFiles" Directory="INSTALLFOLDER">
       <Component Id="SoundcraftApp" Guid="F703F62C-4FB6-58AE-8DB7-031B53CC1E5E">
         <File Id="SoundcraftExe" Source="$(var.BinDir)\soundcraft.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="SoundKoja"
-              Description="SoundKoja digital audio workstation" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Koja Audio"
+              Description="Koja Audio digital audio workstation" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
               Icon="SoundcraftIcon.ico" IconIndex="0" />
         </File>
 
-        <!-- .scraft: SoundKoja's own session format; SoundKoja is its default app. -->
-        <ProgId Id="SoundKoja.Session" Description="SoundKoja Session" Icon="SoundcraftExe" IconIndex="0">
+        <!-- .scraft: Koja Audio's own session format; Koja Audio is its default app. -->
+        <ProgId Id="SoundKoja.Session" Description="Koja Audio Session" Icon="SoundcraftExe" IconIndex="0">
           <Extension Id="scraft" ContentType="application/x-soundcraft-session">
             <Verb Id="open" Command="Open" TargetFile="SoundcraftExe" Argument="&quot;%1&quot;" />
           </Extension>
@@ -70,7 +70,7 @@
         <RegistryValue Root="HKLM" Key="Software\Classes\.midi\OpenWithProgids" Name="SoundKoja.Midi" Value="" Type="string" />
 
         <!-- "Open with" app list and the Run dialog (Win+R "soundcraft"). -->
-        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\soundcraft.exe" Name="FriendlyAppName" Value="SoundKoja" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\soundcraft.exe" Name="FriendlyAppName" Value="Koja Audio" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\Classes\Applications\soundcraft.exe\shell\open\command" Value="&quot;[#SoundcraftExe]&quot; &quot;%1&quot;" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\Classes\Applications\soundcraft.exe\SupportedTypes" Name=".scraft" Value="" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\Classes\Applications\soundcraft.exe\SupportedTypes" Name=".wav" Value="" Type="string" />
